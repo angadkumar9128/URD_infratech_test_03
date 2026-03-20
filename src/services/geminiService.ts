@@ -1,10 +1,11 @@
 import { GoogleGenAI } from "@google/genai";
+import { COMPANY } from "../config/company";
 
-const API_KEY = process.env.GEMINI_API_KEY;
+const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 
 export const getGeminiResponse = async (prompt: string) => {
   if (!API_KEY) {
-    throw new Error("GEMINI_API_KEY is missing");
+    throw new Error("VITE_GEMINI_API_KEY is missing");
   }
 
   const ai = new GoogleGenAI({ apiKey: API_KEY });
@@ -13,12 +14,12 @@ export const getGeminiResponse = async (prompt: string) => {
   const systemInstruction = `
     You are the official chatbot for URD Infratech, a construction and architecture company.
     Company Details:
-    - Name: URD Infratech India Pvt Ltd (A unit of Bihar Associates of Construction)
-    - Location: Near Mahamaya place and hotel, Bakrour, Gaya, Bihar 824231
+    - Name: ${COMPANY.legalName} (${COMPANY.unitName})
+    - Location: ${COMPANY.address}
     - Services: Architecture, Construction with material, Interior design, etc.
-    - Owner: URD Infratech Team
-    - Email: info@urdinfratech.com (placeholder)
-    - WhatsApp: +91 (Use the direct WhatsApp link in the UI)
+    - Owner: ${COMPANY.ownerName}
+    - Email: ${COMPANY.email}
+    - WhatsApp: ${COMPANY.phoneDisplay} (Use the direct WhatsApp link in the UI)
 
     Rules:
     - Be polite and professional.
@@ -37,6 +38,6 @@ export const getGeminiResponse = async (prompt: string) => {
     return response.text;
   } catch (error) {
     console.error("Gemini API Error:", error);
-    return "I'm sorry, I'm having trouble connecting. Please contact us directly at +91-XXXX-XXXXXX.";
+    return `I'm sorry, I'm having trouble connecting. Please contact us directly at ${COMPANY.phoneDisplay} or ${COMPANY.email}.`;
   }
 };
