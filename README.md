@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿# URD Infratech Web Application
 
 Industry-grade web application for **URD Infratech India Pvt Ltd** focused on:
@@ -514,3 +515,6 @@ The application content and direction were shaped by:
 ## 20) Final Note
 
 This project has evolved through multiple production-style iterations: UI redesign, auth/error stabilization, translation overhaul, email integration, map fallback strategy, chatbot UX improvements, and modular architecture refactor. The current codebase is significantly more maintainable and deployment-ready than the initial monolithic version.
+=======
+
+>>>>>>> d05662e085725a8300c3326f14a1dd368ced1a54
