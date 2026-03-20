@@ -1,0 +1,5 @@
+{
+  "name": "URD Infratech",
+  "description": "Modern construction and architecture services by URD Infratech India Pvt Ltd.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}

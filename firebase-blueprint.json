@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Construction Project",
+      "description": "A construction project (ongoing or completed).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Project title" },
+        "description": { "type": "string", "description": "Project description" },
+        "status": { "type": "string", "enum": ["ongoing", "completed"], "description": "Current status" },
+        "images": { "type": "array", "items": { "type": "string" }, "description": "List of image URLs" },
+        "location": { "type": "string", "description": "Project location" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "authorId": { "type": "string" }
+      },
+      "required": ["title", "description", "status", "images", "createdAt", "authorId"]
+    },
+    "Blog": {
+      "title": "Blog Post",
+      "description": "A blog post written by an admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string", "description": "Markdown content" },
+        "coverImage": { "type": "string" },
+        "authorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "content", "authorId", "createdAt"]
+    },
+    "User": {
+      "title": "User Profile",
+      "description": "User profile with role management.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "displayName": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "projects": {
+      "schema": "Project",
+      "description": "Collection of construction projects."
+    },
+    "blogs": {
+      "schema": "Blog",
+      "description": "Collection of blog posts."
+    },
+    "users": {
+      "schema": "User",
+      "description": "Collection of user profiles."
+    }
+  }
+}
