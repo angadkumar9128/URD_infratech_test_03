@@ -5,7 +5,17 @@ export const getOwnerWhatsAppUrl = (message: string) =>
 
 export const ADMIN_TEST_USERNAME = "urd@admin123";
 export const ADMIN_TEST_PASSWORD = "urd@123";
+export const ADMIN_TEST_ALIAS_EMAIL = "urd.admin123@urdinfratech.com";
 export const ADMIN_TEST_SESSION_KEY = "urd_admin_test_session";
+
+export const resolveAdminLoginEmail = (identifier: string) => {
+  const normalized = identifier.trim().toLowerCase();
+  if (!normalized) return "";
+  if (normalized === ADMIN_TEST_USERNAME.toLowerCase()) {
+    return ADMIN_TEST_ALIAS_EMAIL;
+  }
+  return normalized;
+};
 
 export const buildFormalOwnerMessage = (details: {
   name: string;

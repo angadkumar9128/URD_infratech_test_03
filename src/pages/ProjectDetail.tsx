@@ -2,9 +2,10 @@
 import { Link, useParams } from "react-router-dom";
 import { MapPin, Loader2, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { doc, getDoc } from "firebase/firestore";
-import { db } from "../firebase";
+import ReactMarkdown from "react-markdown";
+import { getProject } from "../services/apiClient";
 import type { Project } from "../types/app";
+import { hasHtmlMarkup, isLikelyMarkdown, normalizeRichTextInput } from "../utils/content";
 
 const ProjectDetail = () => {
   const { t } = useTranslation();
@@ -14,20 +15,25 @@ const ProjectDetail = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
-    const fetch = async () => {
+    const loadProject = async () => {
       if (!id) {
         setLoading(false);
         return;
       }
-      const docRef = doc(db, "projects", id);
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        setProject({ id: docSnap.id, ...docSnap.data() } as Project);
+
+      try {
+        const response = await getProject(id);
+        setProject(response.item);
         setCurrentImageIndex(0);
+      } catch (error) {
+        console.error("Failed to load project:", error);
+        setProject(null);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     };
-    fetch();
+
+    loadProject();
   }, [id]);
 
   if (loading)
@@ -41,9 +47,7 @@ const ProjectDetail = () => {
     return (
       <div className="pt-32 pb-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-gray-500 mb-8">
-            {t("common.projectNotFound")}
-          </p>
+          <p className="text-center text-gray-500 mb-8">{t("common.projectNotFound")}</p>
           <div className="text-center">
             <Link
               to="/projects"
@@ -61,6 +65,9 @@ const ProjectDetail = () => {
     Array.isArray(project.images) && project.images.length > 0
       ? project.images
       : ["https://picsum.photos/seed/project-detail/1200/800"];
+  const descriptionText = normalizeRichTextInput(project.description || "");
+  const descriptionIsMarkdown = isLikelyMarkdown(descriptionText);
+  const descriptionHasHtml = !descriptionIsMarkdown && hasHtmlMarkup(descriptionText);
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev + 1) % projectImages.length);
@@ -148,15 +155,60 @@ const ProjectDetail = () => {
                 <span>{project.location || "Bihar, India"}</span>
               </div>
 
-              <div className="prose prose-sm text-gray-600 leading-relaxed mb-10 max-w-none">
-                <p>{project.description}</p>
+              <div className="mb-10 rounded-2xl border border-slate-200 bg-slate-50/60 p-5 sm:p-7">
+                <p className="text-xs uppercase tracking-[0.14em] text-emerald-700 font-semibold mb-3">
+                  Project Description
+                </p>
+
+                {descriptionHasHtml ? (
+                  <div
+                    className="prose prose-emerald prose-sm sm:prose-base max-w-none text-slate-700 break-words [&_img]:max-w-full [&_img]:h-auto [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto"
+                    dangerouslySetInnerHTML={{ __html: descriptionText }}
+                  />
+                ) : (
+                  <div className="prose prose-emerald prose-sm sm:prose-base max-w-none text-slate-700 break-words [&_a]:break-all [&_img]:max-w-full [&_img]:h-auto [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto">
+                    <ReactMarkdown
+                      components={{
+                        h1: ({ ...props }) => (
+                          <h2 className="text-2xl font-bold text-slate-900 mt-6 mb-3" {...props} />
+                        ),
+                        h2: ({ ...props }) => (
+                          <h3 className="text-xl font-bold text-slate-900 mt-5 mb-2.5" {...props} />
+                        ),
+                        h3: ({ ...props }) => (
+                          <h4 className="text-lg font-bold text-slate-900 mt-4 mb-2" {...props} />
+                        ),
+                        p: ({ ...props }) => <p className="text-slate-700 leading-7 mb-3" {...props} />,
+                        li: ({ ...props }) => <li className="text-slate-700 leading-7" {...props} />,
+                        a: ({ ...props }) => <a className="break-all" {...props} />,
+                        pre: ({ ...props }) => (
+                          <pre
+                            className="max-w-full overflow-x-auto rounded-xl bg-slate-900 text-slate-100 p-3"
+                            {...props}
+                          />
+                        ),
+                        code: ({ ...props }) => (
+                          <code className="break-words whitespace-pre-wrap" {...props} />
+                        ),
+                        table: ({ ...props }) => (
+                          <div className="max-w-full overflow-x-auto">
+                            <table className="w-full min-w-[560px]" {...props} />
+                          </div>
+                        ),
+                        strong: ({ ...props }) => (
+                          <strong className="text-slate-900 font-semibold" {...props} />
+                        ),
+                      }}
+                    >
+                      {descriptionText}
+                    </ReactMarkdown>
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="mt-auto pt-6 border-t border-gray-100">
-              <p className="text-xs text-gray-400 mb-4">
-                {t("common.interestedSimilar")}
-              </p>
+              <p className="text-xs text-gray-400 mb-4">{t("common.interestedSimilar")}</p>
               <Link
                 to="/contact"
                 className="block w-full sm:w-auto sm:inline-block bg-emerald-600 text-white text-center px-8 py-4 rounded-2xl font-bold hover:bg-emerald-700 transition-all"

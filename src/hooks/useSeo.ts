@@ -11,6 +11,11 @@ type SeoConfig = {
 const baseUrl =
   (typeof window !== "undefined" && window.location?.origin) || "https://urdinfratech.com";
 
+const buildAssetUrl = (assetPath: string) =>
+  assetPath.startsWith("http")
+    ? assetPath
+    : `${baseUrl}${assetPath.startsWith("/") ? assetPath : `/${assetPath}`}`;
+
 const seoByRoute: Record<string, SeoConfig> = {
   "/": {
     title: `${COMPANY.name} | Construction, Architecture & Interior Services in Bihar`,
@@ -36,7 +41,7 @@ const seoByRoute: Record<string, SeoConfig> = {
   "/projects": {
     title: `${COMPANY.name} Projects | Ongoing and Completed Construction Work`,
     description:
-      "View URD Infratech’s completed and ongoing projects with project details, location, and progress.",
+      "View URD Infratech's completed and ongoing projects with project details, location, and progress.",
     keywords:
       "construction projects Bihar, completed projects, ongoing projects, URD Infratech portfolio",
   },
@@ -53,6 +58,13 @@ const seoByRoute: Record<string, SeoConfig> = {
       "Connect with URD Infratech for project consultation via WhatsApp, phone, or email.",
     keywords:
       "contact URD Infratech, construction quote Bihar, WhatsApp construction consultation",
+  },
+  "/cost-calculator": {
+    title: `${COMPANY.name} Cost Calculator | Construction Estimate by Area and Pincode`,
+    description:
+      "Use URD Infratech construction cost calculator for structured estimate based on house type, area, floors, and pincode.",
+    keywords:
+      "construction cost calculator Bihar, house estimate per sq ft, building budget calculator India",
   },
 };
 
@@ -76,6 +88,33 @@ const ensureCanonicalLink = (href: string) => {
   link.href = href;
 };
 
+const ensureIconLink = (
+  rel: "icon" | "apple-touch-icon",
+  href: string,
+  type?: string,
+) => {
+  const selector =
+    rel === "icon"
+      ? 'link[rel="icon"][data-urd-seo="favicon"]'
+      : 'link[rel="apple-touch-icon"][data-urd-seo="apple-touch-icon"]';
+
+  let link = document.querySelector(selector) as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = rel;
+    link.setAttribute(
+      "data-urd-seo",
+      rel === "icon" ? "favicon" : "apple-touch-icon",
+    );
+    document.head.appendChild(link);
+  }
+
+  link.href = href;
+  if (type) {
+    link.type = type;
+  }
+};
+
 const setStructuredData = (path: string) => {
   const schemaId = "urd-website-schema";
   const existing = document.getElementById(schemaId);
@@ -86,7 +125,7 @@ const setStructuredData = (path: string) => {
     "@type": "LocalBusiness",
     name: COMPANY.legalName,
     alternateName: `${COMPANY.name} (${COMPANY.unitName})`,
-    image: `${baseUrl}${COMPANY.logoPath}`,
+    image: buildAssetUrl(COMPANY.logoPath),
     url: `${baseUrl}${path}`,
     telephone: COMPANY.phoneDisplay,
     email: COMPANY.email,
@@ -120,6 +159,11 @@ export const useSeo = () => {
   useEffect(() => {
     const config = seoByRoute[location.pathname] || seoByRoute["/"];
     const canonical = `${baseUrl}${location.pathname}`;
+    const logoImageUrl = buildAssetUrl(COMPANY.logoPath);
+    const logoFaviconUrl = buildAssetUrl(
+      COMPANY.logoFaviconPath || COMPANY.logoPath,
+    );
+
     document.title = config.title;
 
     ensureMetaTag("description", config.description);
@@ -130,14 +174,16 @@ export const useSeo = () => {
     ensureMetaTag("og:title", config.title, "property");
     ensureMetaTag("og:description", config.description, "property");
     ensureMetaTag("og:url", canonical, "property");
-    ensureMetaTag("og:image", `${baseUrl}${COMPANY.logoPath}`, "property");
+    ensureMetaTag("og:image", logoImageUrl, "property");
 
     ensureMetaTag("twitter:card", "summary_large_image");
     ensureMetaTag("twitter:title", config.title);
     ensureMetaTag("twitter:description", config.description);
-    ensureMetaTag("twitter:image", `${baseUrl}${COMPANY.logoPath}`);
+    ensureMetaTag("twitter:image", logoImageUrl);
 
     ensureCanonicalLink(canonical);
+    ensureIconLink("icon", logoFaviconUrl, "image/svg+xml");
+    ensureIconLink("apple-touch-icon", logoImageUrl, "image/png");
     setStructuredData(location.pathname);
   }, [location.pathname]);
 };

@@ -6,3 +6,22 @@ coverage/
 *.log
 .env*
 !.env.example
+
+
+# Local-only scratch files
+untitled.tsx
+
+# Sensitive config / secrets (do not publish)
+*firebase-adminsdk*.json
+*serviceAccount*.json
+firebase-applet-config.json
+Different_Cloud_Services_Setup_Details.txt
+ref_code_for_email_and_translate_services.txt
+ref_code_for_email_and_translate_services
+prod-grok-backend.json
+
+# Private key material
+*.pem
+*.key
+*.p12
+*.pfx

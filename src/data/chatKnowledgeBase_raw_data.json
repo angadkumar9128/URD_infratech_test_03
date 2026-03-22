@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "intro_tagline",
+      "title": "Home Introduction",
+      "keywords": ["tagline", "introduction", "welcome", "build beautiful"],
+      "content": "Build Beautiful, Stay Marvelous. Bihar Associates of Construction focuses on developing Bihar and helping families build modern and aesthetic homes with practical design support."
+    },
+    {
+      "id": "intro_visualization",
+      "title": "Visualization Support",
+      "keywords": ["3d", "walkthrough", "elevation", "visualization", "preview"],
+      "content": "The company supports 3D floor plans, virtual walkthroughs, 3D exterior elevation concepts, interior visualization, and realistic house previews so customers can understand outcomes before execution."
+    },
+    {
+      "id": "construction_approach",
+      "title": "Construction Approach",
+      "keywords": ["eco friendly", "low cost", "budget", "modern methods"],
+      "content": "The approach emphasizes eco-friendly construction, practical budget planning, and suitable technology selection based on site condition and client requirement."
+    },
+    {
+      "id": "construction_methods",
+      "title": "Methods Used",
+      "keywords": ["interlock brick", "v board", "porotherm", "aac", "ferrocement", "gfrg"],
+      "content": "Mentioned methods include interlock brick, V-board prefab, Porotherm block, AAC block, ferrocement, GFRG, and traditional methods where required."
+    },
+    {
+      "id": "company_about",
+      "title": "About The Company",
+      "keywords": ["about", "company profile", "bihar nirman ke sahayogee", "consultancy"],
+      "content": "Bihar Associates of Construction means supporters of Bihar development. Founded in 2015, it has operated as an infrastructure and construction consultancy with end-to-end support."
+    },
+    {
+      "id": "company_expertise",
+      "title": "Expertise Areas",
+      "keywords": ["residential", "commercial", "industrial", "projects across india"],
+      "content": "The company supports residential, commercial, and industrial project needs, including planning and consultancy across multiple locations."
+    },
+    {
+      "id": "technical_services",
+      "title": "Technical Services",
+      "keywords": ["drafting", "planning", "elevation", "structural design", "2d", "3d", "estimation", "surveying"],
+      "content": "Technical services include drafting, planning and elevation, structural design, 2D and 3D drawings, estimation and costing, surveying, approvals guidance, and loan support."
+    },
+    {
+      "id": "locations",
+      "title": "Service Locations",
+      "keywords": ["gaya", "bodhgaya", "west champaran", "patna", "india"],
+      "content": "Highlighted service regions include Gaya, Bodhgaya, West Champaran, Patna, and wider project support across India."
+    },
+    {
+      "id": "vision",
+      "title": "Vision",
+      "keywords": ["vision", "economic responsibility", "environmental", "social"],
+      "content": "The vision includes balancing economic, environmental, and social responsibilities while delivering projects in an efficient and practical manner."
+    },
+    {
+      "id": "values",
+      "title": "Core Values",
+      "keywords": ["passion", "integrity", "innovation", "commitment"],
+      "content": "Core values include passion for quality work, integrity in process, innovation in approach, and commitment to long-term vision."
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "keywords": ["history", "established", "2015", "growth"],
+      "content": "Established in 2015, the organization grew into a consultancy-focused construction support company handling diverse project categories."
+    },
+    {
+      "id": "gov_work_history",
+      "title": "Government And Infrastructure Exposure",
+      "keywords": ["government building", "road construction", "hydroelectric", "irrigation"],
+      "content": "Historical work references include government building related assignments, road construction scope, hydroelectric context, and irrigation-related project categories."
+    },
+    {
+      "id": "key_facts",
+      "title": "Key Facts",
+      "keywords": ["150 projects", "100 staff", "10 years"],
+      "content": "Mentioned business scale includes 150+ projects, 100+ staff members, and 10+ years of practical experience."
+    },
+    {
+      "id": "service_design_planning",
+      "title": "Design And Planning Service",
+      "keywords": ["design planning", "house plan", "2d plan", "3d plan", "budget design"],
+      "content": "Design and planning services include house plans in 2D and 3D with focus on practical layouts, usability, and budget-aware decisions."
+    },
+    {
+      "id": "service_approvals",
+      "title": "Approval Service",
+      "keywords": ["building permit", "panchayat", "municipality", "approval"],
+      "content": "Approval support includes guidance for building permits and local authority requirements such as Panchayat or Municipality process handling."
+    },
+    {
+      "id": "service_loan",
+      "title": "Loan Assistance Service",
+      "keywords": ["loan assistance", "home loan", "bank processing"],
+      "content": "Loan support covers practical assistance for home construction loan processing with banks and documentation flow support."
+    },
+    {
+      "id": "service_surveying",
+      "title": "Surveying Service",
+      "keywords": ["surveying", "digital land surveying", "land measurement"],
+      "content": "Surveying service includes digital land measurement and boundary-focused site understanding before final design and execution."
+    },
+    {
+      "id": "service_estimation",
+      "title": "Estimation And Costing Service",
+      "keywords": ["estimation", "costing", "construction estimate", "budget"],
+      "content": "Estimation and costing service helps project owners understand likely spend range and stage-wise planning needs before execution."
+    },
+    {
+      "id": "service_gov_tender",
+      "title": "Government Works Service",
+      "keywords": ["tender", "hydro", "roads highways", "bridges", "culverts", "retaining walls"],
+      "content": "Government work references include tender-related categories such as hydro projects, roads and highways, bridges, culverts, and retaining walls."
+    },
+    {
+      "id": "service_materials_supply",
+      "title": "Materials Supply Service",
+      "keywords": ["materials supply", "construction materials", "site supply"],
+      "content": "The company mentions construction material supply support from source to site, with focus on practical pricing and availability."
+    },
+    {
+      "id": "additional_work_areas",
+      "title": "Additional Work Areas",
+      "keywords": ["residential construction", "commercial construction", "industrial construction", "infrastructure"],
+      "content": "Additional work areas include residential, commercial, industrial, and infrastructure categories such as roads, irrigation, and hydro context."
+    },
+    {
+      "id": "contact_head_office",
+      "title": "Head Office Contact",
+      "keywords": ["head office", "abhishek raj", "bakrour", "gaya", "email", "phone"],
+      "content": "Head office contact: Er. Abhishek Raj, Near Mahamaya Hotel and Place, Bakrour, Bodhgaya, Gaya, Bihar 824231. Mobile listed as 9570788317. Email: biharassociatesofconstruction@gmail.com."
+    },
+    {
+      "id": "contact_sub_branch_champaran",
+      "title": "Sub Branch Champaran",
+      "keywords": ["champaran", "ritesh kumar thakur", "sub branch"],
+      "content": "Sub branch Champaran contact includes Er. Ritesh Kumar Thakur, mobile listed as 8969374507, and email riteshsct47@gmail.com."
+    },
+    {
+      "id": "contact_sub_branch_gaya",
+      "title": "Sub Branch Gaya",
+      "keywords": ["sub branch gaya", "delha", "mirzagalib college", "abhishekraj755"],
+      "content": "Sub branch Gaya reference includes Delha near Mirzagalib College, Gaya, with email abhishekraj755@gmail.com."
+    },
+    {
+      "id": "summary",
+      "title": "Simple Summary",
+      "keywords": ["summary", "end to end", "design to approval to construction to materials"],
+      "content": "Simple summary: construction plus consultancy firm founded in 2015, focused on affordable and eco-friendly building, with end-to-end support from design to approvals to construction and materials."
+    }
+  ]
+}

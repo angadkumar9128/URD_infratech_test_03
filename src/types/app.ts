@@ -8,6 +8,7 @@ export interface Project {
   images: string[];
   location?: string;
   createdAt: string;
+  updatedAt?: string;
   authorId: string;
 }
 
@@ -15,9 +16,11 @@ export interface BlogPost {
   id: string;
   title: string;
   content: string;
+  images?: string[];
   coverImage?: string;
   authorId: string;
   createdAt: string;
+  updatedAt?: string;
   tags?: string[];
 }
 
@@ -47,4 +50,43 @@ export interface PageHeroProps {
   imageUrl: string;
   actions: HeroAction[];
   metrics: HeroMetric[];
+}
+
+export type HouseType = "basic" | "standard" | "premium";
+
+export interface ConstructionCostRequest {
+  houseType: HouseType;
+  area: number;
+  pincode: string;
+  floors?: number;
+  interior?: boolean;
+  userId?: string;
+}
+
+export interface ConstructionCostBreakdown {
+  cement: number;
+  steel: number;
+  sand: number;
+  bricks: number;
+  finishing: number;
+  labor: number;
+}
+
+export interface ConstructionCostResult {
+  totalCost: number;
+  costPerSqFt: number;
+  area: number;
+  houseType: HouseType;
+  pincode: string;
+  floors: number;
+  interior: boolean;
+  baseRate: number;
+  metroAdjustmentPercent: number;
+  floorAdjustmentPercent: number;
+  interiorAdjustmentPercent: number;
+  contingency: number;
+  approvalsAndArchitectFees: number;
+  temporaryInfrastructure: number;
+  breakdown: ConstructionCostBreakdown;
+  breakdownPercentages: ConstructionCostBreakdown;
 }
